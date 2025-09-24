@@ -1,26 +1,24 @@
-// server.js
 import express from "express";
+import cors from "cors";
+import dotenv from "dotenv";
+import connectDB from "./db.js";
+import authRoutes from "./src/Routes/authRoute.js"
+import recipeRoutes from "./src/Routes/recipeRoute.js";
+
+dotenv.config();
+connectDB();
 
 const app = express();
-
-// Middleware to parse JSON request bodies
+app.use(cors());
 app.use(express.json());
 
-// Sample route
+// Routes
+app.use("/api/auth", authRoutes);
+app.use("/api/recipes",recipeRoutes)
+
 app.get("/", (req, res) => {
-  res.send("Hello, Express Backend!");
+  res.send("Recipe Platform Backend Running!");
 });
 
-// Example API endpoint
-app.get("/api/users", (req, res) => {
-  res.json([
-    { id: 1, name: "Jane" },
-    { id: 2, name: "John" }
-  ]);
-});
-
-// Start server
-const PORT = 5000;
-app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
-});
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
